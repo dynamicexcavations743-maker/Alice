@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FCB Dashboard</title>
+
+  <!-- Font Awesome -->
+   <!-- <a href="piggy.html">account</a> -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f5f5f5;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 60px;
+      height: 100%;
+      background: #fff;
+      border-right: 1px solid #ddd;
+      padding-top: 20px;
+      text-align: center;
+    }
+
+    .sidebar i {
+      display: block;
+      font-size: 20px;
+      margin: 25px 0;
+      color: #333;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .sidebar i:hover {
+      color: #e60000;
+    }
+
+    /* Main content */
+    .main {
+      margin-left: 70px;
+      padding: 20px;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .header h1 {
+      color: red;
+      font-size: 24px;
+      margin: 0;
+      font-weight: bold;
+    }
+
+    .header select {
+      padding: 5px;
+      font-size: 14px;
+    }
+
+    /* Buttons */
+    .buttons {
+      margin: 20px 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .buttons button {
+      flex: 1 1 auto;
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 14px;
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-width: 120px;
+    }
+
+    .card-btn { background: #1E90FF; }
+    .transfer-btn { background: #28a745; }
+    .kyc-btn { background: #17a2b8; }
+    .ticket-btn { background: #28a745; }
+
+    /* Balance Boxes */
+    .balance-box {
+      margin: 15px 0;
+      padding: 20px;
+      border-radius: 8px;
+      color: #fff;
+      font-size: 18px;
+    }
+
+    .usd { background: #0a3d0a; }
+    .btc { background: goldenrod; }
+    .usdt { background: #064d06; }
+    .eth { background: #804000; }
+
+    .balance-box small {
+      display: block;
+      font-size: 14px;
+      opacity: 0.8;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .sidebar {
+        width: 50px;
+      }
+      .main {
+        margin-left: 60px;
+        padding: 15px;
+      }
+      .buttons button {
+        flex: 1 1 45%;
+        font-size: 13px;
+        padding: 8px;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .header h1 {
+        font-size: 20px;
+      }
+      .buttons {
+        flex-direction: column;
+      }
+      .buttons button {
+        width: 100%;
+      }
+      .balance-box {
+        font-size: 16px;
+        padding: 15px;
+      }
+    }
+    .history {
+        padding-left: 80px;
+        display: flex;
+        gap: 20px;
+        /* text-transform: ; */
+    }
+    .history h3 {
+        font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    }
+    .history h4 {
+        background-color: #0b0b0b;
+        background-size: cover;
+        color: white;
+    }
+    /* histroy */
+    .transaction-list {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }
+
+    .transaction-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .transaction-item:last-child {
+      border-bottom: none;
+    }
+
+    .left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f0f0f0;
+      font-size: 18px;
+      color: #666;
+    }
+
+    .details {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .status {
+      font-size: 13px;
+      color: gray;
+    }
+
+    .description {
+      font-size: 14px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .amount {
+      font-weight: bold;
+      font-size: 15px;
+    }
+
+    .amount.positive {
+      color: #1a8f3e;
+    }
+
+    .amount.negative {
+      color: #333333;
+    }
+
+    /* Tablet (≤ 1024px) */
+@media (max-width: 1024px) {
+  .sidebar {
+    width: 55px;
+  }
+  .main {
+    margin-left: 65px;
+    padding: 15px;
+  }
+  .buttons button {
+    flex: 1 1 45%;
+    font-size: 13px;
+    padding: 8px;
+  }
+  .balance-box {
+    font-size: 16px;
+    padding: 15px;
+  }
+}
+
+/* Large Phones (≤ 768px) */
+@media (max-width: 768px) {
+  .sidebar {
+    width: 50px;
+  }
+  .main {
+    margin-left: 60px;
+    padding: 12px;
+  }
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .header h1 {
+    font-size: 20px;
+  }
+  .buttons {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .buttons button {
+    width: 100%;
+    font-size: 14px;
+  }
+  .history {
+    flex-direction: column;
+    padding-left: 0;
+    gap: 8px;
+  }
+  .transaction-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .amount {
+    align-self: flex-end;
+  }
+}
+
+/* Small Phones (≤ 500px) */
+@media (max-width: 500px) {
+  body {
+    font-size: 14px;
+  }
+  .sidebar {
+    display: none; /* hide sidebar for small phones */
+  }
+  .main {
+    margin: 0;
+    padding: 10px;
+  }
+  .buttons button {
+    font-size: 13px;
+    padding: 10px;
+  }
+  .balance-box {
+    font-size: 14px;
+    padding: 12px;
+  }
+  .transaction-item {
+    padding: 12px;
+  }
+  .icon {
+    width: 28px;
+    height: 28px;
+    font-size: 14px;
+  }
+  .description {
+    font-size: 13px;
+  }
+  .amount {
+    font-size: 14px;
+  }
+}
+
+  </style>
+
+
+<!-- media query -->
+
+
+</head>
+<body>
+  
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <i class="fa-solid fa-landmark"></i>
+    <i class="fa-solid fa-piggy-bank"></i>
+    <i class="fa-solid fa-user"></i>
+    <i class="fa-solid fa-chart-column"></i>
+    <i class="fa-solid fa-dollar-sign"></i>
+    <i class="fa-solid fa-gear"></i>
+    <i class="fa-solid fa-right-from-bracket"></i>
+  </div>
+
+  <!-- Main content -->
+  <div class="main">
+    <div class="header">
+      <h1>FCB</h1>
+      <select>
+        <option>English</option>
+      </select>
+    </div>
+
+    <p>Hello, Alice Whitmore</p>
+
+    <!-- Buttons -->
+    <div class="buttons">
+      <button class="card-btn"><i class="fa-solid fa-credit-card"></i> Card</button>
+      <button class="transfer-btn"><i class="fa-solid fa-money-bill-transfer"></i> Transfer</button>
+      <button class="kyc-btn"><i class="fa-solid fa-id-card"></i> KYC</button>
+      <button class="ticket-btn"><i class="fa-solid fa-ticket"></i> Ticket</button>
+    </div>
+
+    <!-- Balances -->
+    <div class="balance-box usd">
+      $3,250,800.08 
+      <small>Available Balance</small>
+    </div>
+
+    <div class="balance-box btc">
+      BTC 0.100061 
+      <small>Bitcoin Balance</small>
+    </div>
+
+    <div class="balance-box usdt">
+      USDT 0.0100 
+      <small>USDT Balance</small>
+    </div>
+
+    <div class="balance-box eth">
+      ETH 0.08600
+      <small>ETH Balance</small>
+    </div>
+  </div>
+
+
+  <div class="history"> 
+    <h3>RECENT TRANSACTIONS</h3>
+    
+    <h4>Print Statement</h4>
+
+  </div>
+  <div class="transaction-list">
+    <div class="transaction-item">
+      <div class="left">
+        <div class="icon">⏰</div>
+        <div class="details">
+          <span class="status">Completed</span>
+          <span class="description">MOSSY NISSAN CHU PAYROLL 0Q137 A00N0B</span>
+        </div>
+      </div>
+      <div class="amount positive">+ $11,865.45</div>
+    </div>
+
+    <div class="transaction-item">
+      <div class="left">
+        <div class="icon">⏰</div>
+        <div class="details">
+          <span class="status">Completed</span>
+          <span class="description">PURCHASE BTC (@machine) SAN DIEGO CA CARD4940</span>
+        </div>
+      </div>
+      <div class="amount negative">$45,000</div>
+    </div>
+
+    <div class="transaction-item">
+      <div class="left">
+        <div class="icon">⏰</div>
+        <div class="details">
+          <span class="status">Completed</span>
+          <span class="description">PURCHASE BTC (@machine) NATIONAL CITY CA CARD4940</span>
+        </div>
+      </div>
+      <div class="amount negative">$10,000.49</div>
+    </div>
+
+    <div class="transaction-item">
+      <div class="left">
+        <div class="icon">✔</div>
+        <div class="details">
+          <span class="status">01/09/2025</span>
+          <span class="description">WIRECHECK #1057</span>
+        </div>
+      </div>
+      <div class="amount negative">$30,170.00</div>
+    </div>
+
+    <div class="transaction-item">
+      <div class="left">
+        <div class="icon">✔</div>
+        <div class="details">
+          <span class="status">25/08/2025</span>
+          <span class="description">Deposit</span>
+        </div>
+      </div>
+      <div class="amount negative">+$250,000.00</div>
+    </div>
+
+    <!-- continue -->
+
+    <div class="transaction-item">
+      <div class="left">
+        <div class="icon">✔</div>
+        <div class="details">
+          <span class="status">23/08/2025</span>
+          <span class="description">Cashapp Card ending #5115</span>
+        </div>
+      </div>
+      <div class="amount negative">+$61,550.00</div>
+    </div>
+
+    <div class="transaction-item">
+      <div class="left">
+        <div class="icon">✔</div>
+        <div class="details">
+          <span class="status">20/08/2025</span>
+          <span class="description">Venmo Card ending #3318</span>
+        </div>
+      </div>
+      <div class="amount negative">+$75,007.00</div>
+    </div>
+
+    <div class="transaction-item">
+      <div class="left">
+        <div class="icon">✔</div>
+        <div class="details">
+          <span class="status">18/08/2025</span>
+          <span class="description">Paypal Card ending #4492</span>
+        </div>
+      </div>
+      <div class="amount negative">+$50,080.00</div>
+    </div>
+  </div>
+
+
+</body>
+</html>
